@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Dispatch {
+  id        String   @id @default(cuid())
+  title     String
+  body      String
+  location  String
+  photos    Photo[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Photo {
+  id         String   @id @default(cuid())
+  fileName   String
+  filePath   String
+  dispatchId String
+  dispatch   Dispatch @relation(fields: [dispatchId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+}
+
+model BookProject {
+  id               String   @id @default(cuid())
+  title            String
+  bookSpecUid      String
+  sweetbookBookUid String?
+  status           String   @default("draft")
+  dispatchIds      String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Order {
+  id                String   @id @default(cuid())
+  bookProjectId     String
+  sweetbookOrderUid String
+  status            String   @default("PAID")
+  recipientName     String
+  recipientPhone    String
+  postalCode        String
+  address1          String
+  address2          String?
+  totalPrice        Int?
+  createdAt         DateTime @default(now())
+}
