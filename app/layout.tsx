@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Lora, Inter } from "next/font/google";
+import { Lora, Inter, Instrument_Serif } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import "./globals.css";
@@ -13,6 +13,14 @@ const lora = Lora({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -30,7 +38,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${lora.variable} ${inter.variable} font-sans antialiased bg-cream-50 text-brown-800 min-h-screen flex flex-col`}
+        className={`${lora.variable} ${inter.variable} ${instrumentSerif.variable} font-sans antialiased bg-cream-50 text-brown-800 min-h-screen flex flex-col`}
       >
         <Navbar />
         <main className="flex-1">{children}</main>

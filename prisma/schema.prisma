@@ -30,9 +30,13 @@ model BookProject {
   id               String   @id @default(cuid())
   title            String
   bookSpecUid      String
+  templateUid      String?
   sweetbookBookUid String?
   status           String   @default("draft")
   dispatchIds      String
+  coverImage       String?
+  pageImages       String?
+  pageCount        Int?
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 }
